@@ -13,6 +13,10 @@ export default function Home()
         variant="home"
       />
 
+      <div className={styles.heroTitleWrap} aria-hidden="true">
+        <h1 className={styles.heroTitle}>COSMOS</h1>
+      </div>
+
       <Navbar />
 
       <div className={styles.footerCta}>

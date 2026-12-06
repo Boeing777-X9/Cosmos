@@ -6,6 +6,31 @@
   overflow: hidden;
 }
 
+.heroTitleWrap
+{
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 5.5vh;
+}
+
+.heroTitle
+{
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: clamp(36px, 8.2vw, 114px);
+  font-weight: 700;
+  letter-spacing: clamp(0.18em, 2.3vw, 0.42em);
+  margin-right: calc(-1 * clamp(0.18em, 2.3vw, 0.42em));
+  color: rgba(255, 255, 255, 0.98);
+  transform: scaleY(1.18);
+  user-select: none;
+  line-height: 1;
+}
+
 .footerCta
 {
   position: fixed;
@@ -58,9 +83,22 @@
 
 @media (max-width: 768px)
 {
+  .heroTitleWrap
+  {
+    display: flex;
+    padding-bottom: 5.5vh;
+  }
+
+  .heroTitle
+  {
+    font-size: clamp(36px, 11.5vw, 56px);
+    letter-spacing: 0.2em;
+    margin-right: -0.2em;
+  }
+
   .footerCta
   {
-    bottom: 28px;
+    bottom: 24px;
     gap: 10px;
     padding: 7px 8px 7px 14px;
     max-width: calc(100% - 28px);

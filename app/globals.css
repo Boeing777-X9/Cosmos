@@ -44,8 +44,25 @@ body
 .cosmos-backdrop.home
 {
   background:
-    radial-gradient(ellipse 85% 45% at 50% 35%, rgba(20, 74, 58, 0.24) 0%, rgba(7, 26, 28, 0.14) 48%, transparent 75%),
-    radial-gradient(ellipse 100% 55% at 50% 0%, #030a0c 0%, #010306 72%);
+    url('/textures/space_nebula.webp') center / cover no-repeat,
+    #010306;
+}
+
+.cosmos-nebula
+{
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(ellipse 52% 26% at 62% 28%, rgba(34, 197, 94, 0.18), transparent 70%),
+    radial-gradient(ellipse 55% 28% at 32% 38%, rgba(20, 184, 166, 0.22), transparent 70%);
+  transform: rotate(-12deg);
+  filter: blur(42px);
+  pointer-events: none;
+}
+
+.cosmos-backdrop.home .cosmos-nebula
+{
+  display: none;
 }
 
 .cosmos-stars
@@ -89,20 +106,55 @@ body
   display: block;
 }
 
-/* Portrait phone framing for homepage Spline so full COSMOS 3D title fits inside viewport width */
-@media (max-width: 768px) and (max-aspect-ratio: 4/5)
+/* Crop the Spline watermark cleanly below the desktop viewport while preserving Earth framing */
+.spline-frame-wrap.home-hero iframe
 {
-  .spline-frame-wrap.home-hero iframe
-  {
-    width: 100vw;
-    height: min(88vw, 72dvh);
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  }
+  height: calc(100% + 60px);
+}
+
+.cosmos-sky-canvas
+{
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+.cosmos-globe-canvas
+{
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  transition: opacity 0.65s ease;
+}
+
+.cosmos-globe-canvas.home
+{
+  cursor: grab;
+  touch-action: none;
+}
+
+.cosmos-globe-canvas.home:active
+{
+  cursor: grabbing;
+}
+
+.cosmos-globe-canvas.subpage
+{
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.cosmos-globe-canvas canvas
+{
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* Top scroll fade mask so scrolled content cleanly fades beneath fixed header */
@@ -179,6 +231,7 @@ body
 {
   pointer-events: auto;
   flex: 1;
+  min-width: 0;
   max-width: 1040px;
   display: flex;
   align-items: center;
