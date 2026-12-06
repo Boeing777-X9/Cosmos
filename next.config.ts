@@ -6,6 +6,10 @@ const nextConfig: NextConfig =
   {
     formats: ['image/avif', 'image/webp'],
   },
+  experimental:
+  {
+    optimizePackageImports: ['three'],
+  },
   turbopack:
   {
     root: process.cwd(),

@@ -1,6 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import dynamic from 'next/dynamic'
+
+const CosmosGlobe = dynamic(() => import('./CosmosGlobe'),
+{
+  ssr: false,
+})
 
 interface SplineBackgroundProps
 {
@@ -20,31 +26,63 @@ export default function SplineBackground(
   }: SplineBackgroundProps
 )
 {
-  const [shouldRenderIframe, setShouldRenderIframe] = useState(false)
+  const [isMobile, setIsMobile] = useState<boolean | null>(null)
+  const [shouldMountScene, setShouldMountScene] = useState(false)
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() =>
   {
-    const isSmallMobile = window.matchMedia('(max-width: 768px)').matches
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const mq = window.matchMedia('(max-width: 768px)')
+    const syncViewport = () =>
+    {
+      setIsMobile(mq.matches)
+    }
 
-    // Keep mobile subpages fast and 60fps by using the cosmic CSS backdrop instead of WebGL under glass cards
-    if (variant === 'subpage' && (isSmallMobile || prefersReducedMotion))
+    syncViewport()
+    mq.addEventListener('change', syncViewport)
+
+    return () =>
+    {
+      mq.removeEventListener('change', syncViewport)
+    }
+  }, [])
+
+  useEffect(() =>
+  {
+    if (isMobile === null)
     {
       return
     }
 
-    // Defer iframe mount slightly so First Contentful Paint & fonts complete immediately
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (variant === 'subpage' && (isMobile || prefersReducedMotion))
+    {
+      setShouldMountScene(false)
+      setLoaded(false)
+      return
+    }
+
+    setShouldMountScene(false)
+    setLoaded(false)
+
+    // Mount mobile scene immediately; defer desktop Spline iframe slightly so UI paints first
+    if (isMobile)
+    {
+      setShouldMountScene(true)
+      return
+    }
+
+    const delay = variant === 'home' ? 80 : 350
     const timer = window.setTimeout(() =>
     {
-      setShouldRenderIframe(true)
-    }, variant === 'home' ? 80 : 350)
+      setShouldMountScene(true)
+    }, delay)
 
     return () =>
     {
       window.clearTimeout(timer)
     }
-  }, [variant])
+  }, [isMobile, variant])
 
   return (
     <>
@@ -52,10 +90,13 @@ export default function SplineBackground(
         className={`cosmos-backdrop${variant === 'home' ? ' home' : ''}`}
         aria-hidden="true"
       >
+        <div className="cosmos-nebula" />
         <div className="cosmos-stars" />
       </div>
 
-      {shouldRenderIframe && (
+      {isMobile === true && shouldMountScene && <CosmosGlobe variant={variant} />}
+
+      {isMobile === false && shouldMountScene && (
         <div
           className={`spline-frame-wrap ${variant === 'home' ? 'home-hero' : 'subpage'}`}
           style={{ opacity: loaded ? 1 : 0 }}
