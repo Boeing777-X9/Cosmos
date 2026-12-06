@@ -1,0 +1,283 @@
+.domainSection
+{
+  max-width: 1200px;
+  margin: 0 auto 56px;
+}
+
+.domainTitle
+{
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.48);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.cardsGrid
+{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+}
+
+.flipCard
+{
+  width: 210px;
+  height: 306px;
+  perspective: 1000px;
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+
+.flipCardInner
+{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+.isFlipped
+{
+  transform: rotateY(180deg);
+}
+
+.flipCardFront,
+.flipCardBack
+{
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04) 50%, rgba(100, 160, 255, 0.08));
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 28px rgba(0, 0, 0, 0.32);
+  transition: box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.flipCard:hover .flipCardFront,
+.flipCard:hover .flipCardBack
+{
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 18px 42px rgba(0, 0, 0, 0.48);
+}
+
+.flipCardBack
+{
+  transform: rotateY(180deg);
+  align-items: center;
+  justify-content: center;
+}
+
+.cardPhoto
+{
+  position: relative;
+  width: 100%;
+  height: 190px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cardPhotoImg
+{
+  object-fit: cover;
+  object-position: top center;
+}
+
+.cardPhotoPlaceholder
+{
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 30px;
+}
+
+.cardInfo
+{
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cardName
+{
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 5px;
+  line-height: 1.35;
+}
+
+.cardAccentLine
+{
+  width: 28px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(160, 200, 255, 0.7), rgba(100, 160, 255, 0.2));
+  border-radius: 2px;
+  margin-bottom: 5px;
+}
+
+.cardRole
+{
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.52);
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+}
+
+.cardLinks
+{
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.cardLink
+{
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.55);
+  transition: all 0.2s ease;
+}
+
+.cardLink:hover
+{
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.cardBackInner
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.cardBackQuote
+{
+  font-size: 11.5px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  margin: auto 0;
+}
+
+@media (max-width: 1080px)
+{
+  .flipCard
+  {
+    width: 196px;
+    height: 294px;
+  }
+}
+
+@media (max-width: 768px)
+{
+  .domainSection
+  {
+    margin-bottom: 40px;
+  }
+
+  .cardsGrid
+  {
+    gap: 12px;
+  }
+
+  .flipCard
+  {
+    width: calc(50% - 6px);
+    max-width: 220px;
+    height: 266px;
+  }
+
+  .cardPhoto
+  {
+    height: 148px;
+  }
+
+  .cardInfo
+  {
+    padding: 8px 10px 10px;
+  }
+
+  .cardName
+  {
+    font-size: 12px;
+  }
+
+  .cardRole
+  {
+    font-size: 10px;
+  }
+
+  .cardLink
+  {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cardBackInner
+  {
+    padding: 14px 12px;
+  }
+
+  .cardBackQuote
+  {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 360px)
+{
+  .flipCard
+  {
+    width: 100%;
+    max-width: 280px;
+    height: 290px;
+  }
+
+  .cardPhoto
+  {
+    height: 175px;
+  }
+}
