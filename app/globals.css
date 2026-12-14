@@ -44,8 +44,8 @@ body
 .cosmos-backdrop.home
 {
   background:
-    url('/textures/space_nebula.webp') center / cover no-repeat,
-    #010306;
+    radial-gradient(ellipse 85% 45% at 50% 35%, rgba(20, 74, 58, 0.24) 0%, rgba(7, 26, 28, 0.14) 48%, transparent 75%),
+    radial-gradient(ellipse 100% 55% at 50% 0%, #030a0c 0%, #010306 72%);
 }
 
 .cosmos-nebula
@@ -60,9 +60,19 @@ body
   pointer-events: none;
 }
 
-.cosmos-backdrop.home .cosmos-nebula
+@media (max-width: 768px)
 {
-  display: none;
+  .cosmos-backdrop.home
+  {
+    background:
+      url('/textures/space_nebula.webp') center / cover no-repeat,
+      #010306;
+  }
+
+  .cosmos-backdrop.home .cosmos-nebula
+  {
+    display: none;
+  }
 }
 
 .cosmos-stars

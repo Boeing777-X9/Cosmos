@@ -65,18 +65,17 @@ export default function SplineBackground(
     setShouldMountScene(false)
     setLoaded(false)
 
-    // Mount mobile scene immediately; defer desktop Spline iframe slightly so UI paints first
-    if (isMobile)
+    // Mount Home 3D scenes immediately; defer heavy desktop subpage Spline slightly so content paints first
+    if (isMobile || variant === 'home')
     {
       setShouldMountScene(true)
       return
     }
 
-    const delay = variant === 'home' ? 80 : 350
     const timer = window.setTimeout(() =>
     {
       setShouldMountScene(true)
-    }, delay)
+    }, 350)
 
     return () =>
     {
